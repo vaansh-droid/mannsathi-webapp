@@ -1,0 +1,42 @@
+# Git Attributes for MannSathi
+# Normalises line endings and marks binary/generated files.
+
+# Default behaviour — normalise line endings to LF on commit
+* text=auto eol=lf
+
+# Source files
+*.html text eol=lf
+*.css  text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+# Environment / config
+.env*        text eol=lf
+.gitignore   text eol=lf
+.gitattributes text eol=lf
+.editorconfig  text eol=lf
+
+# Binary files — do not diff or merge
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.svg  binary
+*.webp binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.eot   binary
+*.mp3   binary
+*.mp4   binary
+*.pdf   binary
+*.zip   binary
+
+# Generated / lock files — no diff
+package-lock.json -diff
+yarn.lock         -diff

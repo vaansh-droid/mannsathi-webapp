@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Name Your Companion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+  <div class="app-header">
+    <div class="heart-circle">❤️</div>
+    <div class="app-title">MannSathi</div>
+    <div class="app-subtitle">
+      Name your companion 🌸
+    </div>
+  </div>
+
+  <div class="card">
+
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Enter companion name..."
+    />
+
+    <div class="name-options">
+      <button class="name-chip" onclick="selectName('Sathi')">Sathi</button>
+      <button class="name-chip" onclick="selectName('Dost')">Dost</button>
+      <button class="name-chip" onclick="selectName('Buddy')">Buddy</button>
+      <button class="name-chip" onclick="selectName('Mitra')">Mitra</button>
+    </div>
+
+  </div>
+
+  <div class="name-actions">
+    <button class="secondary-btn" onclick="goBack()">Back</button>
+    <button class="cta-btn" onclick="startChat()">Start Chatting</button>
+  </div>
+
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" data-page="index.html">🏠<br>Home</div>
+  <div class="nav-item" data-page="chat.html">💬<br>Chat</div>
+  <div class="nav-item" data-page="mood.html">📅<br>Mood</div>
+  <div class="nav-item" data-page="journal.html">📖<br>Journal</div>
+  <div class="nav-item" data-page="help.html">📞<br>Help</div>
+</div>
+
+<script>
+  // Fill input when chip is clicked
+  function selectName(name) {
+    document.getElementById("nameInput").value = name;
+  }
+
+  // Save name & go to chat
+  function startChat() {
+    const name = document.getElementById("nameInput").value.trim();
+
+    if (!name) {
+      alert("Please enter or select a name 😊");
+      return;
+    }
+
+    localStorage.setItem("companionName", name);
+    window.location.href = "chat.html";
+  }
+
+  // Go back to homepage
+  function goBack() {
+    window.location.href = "index.html";
+  }
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

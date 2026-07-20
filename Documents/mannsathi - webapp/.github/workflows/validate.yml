@@ -1,0 +1,33 @@
+name: 🔍 Validate HTML & Check Links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-html:
+    name: Validate HTML Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML with HTMLHint
+        uses: htmlhint/htmlhint-action@v1.1.2
+        with:
+          rules: >
+            {
+              "tagname-lowercase": true,
+              "attr-lowercase": true,
+              "attr-value-double-quotes": true,
+              "doctype-first": true,
+              "tag-pair": true,
+              "spec-char-escape": true,
+              "id-unique": true,
+              "src-not-empty": true,
+              "alt-require": true
+            }
+          targets: "*.html"

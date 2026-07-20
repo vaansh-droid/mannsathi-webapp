@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+  <div class="app-header" style="text-align:center;">
+    <div class="heart-circle">💬</div>
+    <div class="app-title">Chat</div>
+    <div class="app-subtitle">I'm here to listen 🤍</div>
+  </div>
+
+  <div class="card" style="min-height:380px;display:flex;flex-direction:column;">
+  <div id="chatMessages" style="flex:1; overflow-y:auto; max-height:300px;"></div>
+
+  <div style="display:flex;gap:10px;align-items:center;">
+    <input id="chatInput" placeholder="Type your message...">
+    <button onclick="sendMessage()" class="cta-btn">Send</button>
+  </div>
+</div>
+
+
+<div class="bottom-nav">
+  <div class="nav-item" data-page="index.html">🏠<br>Home</div>
+  <div class="nav-item" data-page="chat.html">💬<br>Chat</div>
+  <div class="nav-item" data-page="mood.html">📅<br>Mood</div>
+  <div class="nav-item" data-page="journal.html">📖<br>Journal</div>
+  <div class="nav-item" data-page="help.html">📞<br>Help</div>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  // Send on Enter
+  document.getElementById("chatInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      sendMessage();
+    }
+  });
+
+  // Auto-scroll whenever a new message is added
+  const chatBox = document.getElementById("chatMessages");
+
+  const observer = new MutationObserver(() => {
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
+
+  observer.observe(chatBox, { childList: true });
+</script>
+
+</body>
+</html>

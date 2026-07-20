@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Check-in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-container mood-page">
+
+  <!-- HEADER (icon + title like other pages) -->
+  <div class="app-header">
+    <div class="heart-circle">📅</div>
+    <div class="app-title">Mood Check-in</div>
+    <div class="app-subtitle">Aaj kaisa lagra hai? 🌸</div>
+  </div>
+
+  <!-- TODAY MOOD CARD -->
+  <div class="card mood-card">
+    <h3>Today's mood</h3>
+
+    <div class="mood-options">
+      <span class="mood-emoji" data-value="1">😢</span>
+      <span class="mood-emoji" data-value="2">😔</span>
+      <span class="mood-emoji" data-value="3">😐</span>
+      <span class="mood-emoji" data-value="4">😊</span>
+      <span class="mood-emoji" data-value="5">😁</span>
+    </div>
+
+    <p id="moodLabel" class="mood-label">Select a mood</p>
+
+    <textarea
+      id="moodNote"
+      class="note-input"
+      placeholder="Want to add a note? (optional)">
+    </textarea>
+
+    <button id="saveMoodBtn" class="primary-btn">
+      Lock Today's Mood
+    </button>
+  </div>
+
+  <!-- WEEKLY AVERAGE -->
+  <div class="card info-card" id="weeklyAverage">
+    ✨ <strong>Your average mood this week:</strong> —
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="card calendar-card">
+    <div class="calendar-header">
+      <button id="prevMonth">‹</button>
+      <strong id="calendarTitle"></strong>
+      <button id="nextMonth">›</button>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV (unchanged) -->
+<div class="bottom-nav">
+  <div class="nav-item" data-page="index.html">🏠<br>Home</div>
+  <div class="nav-item" data-page="chat.html">💬<br>Chat</div>
+  <div class="nav-item" data-page="mood.html">📅<br>Mood</div>
+  <div class="nav-item" data-page="journal.html">📖<br>Journal</div>
+  <div class="nav-item" data-page="help.html">📞<br>Help</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

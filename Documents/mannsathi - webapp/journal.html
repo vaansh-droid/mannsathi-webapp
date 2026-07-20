@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="app-header">
+    <div class="heart-circle">📖</div>
+    <div class="app-title">Journal</div>
+    <div class="app-subtitle">Your private space ✨</div>
+  </div>
+
+  <!-- Quick Write -->
+  <div class="card">
+    <textarea
+      id="journalInput"
+      placeholder="Start writing…"
+      style="
+        width:100%;
+        min-height:120px;
+        padding:14px;
+        border-radius:14px;
+        border:1px solid #e6dcd4;
+        font-size:15px;
+        line-height:1.6;
+        outline:none;
+        resize:vertical;
+      "
+    ></textarea>
+
+    <button
+      id="saveNoteBtn"
+      class="cta-btn"
+      style="margin-top:12px;"
+    >
+      Save
+    </button>
+  </div>
+
+  <!-- Notes List -->
+  <div id="notesList"></div>
+
+</div>
+
+<!-- Bottom Nav (UNCHANGED) -->
+<div class="bottom-nav">
+  <div class="nav-item" data-page="index.html">🏠<br>Home</div>
+  <div class="nav-item" data-page="chat.html">💬<br>Chat</div>
+  <div class="nav-item" data-page="mood.html">📅<br>Mood</div>
+  <div class="nav-item" data-page="journal.html">📖<br>Journal</div>
+  <div class="nav-item" data-page="help.html">📞<br>Help</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
